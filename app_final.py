@@ -53,7 +53,7 @@ Example:
 [
   {{"q": "What is photosynthesis?", "a": "The process plants use to make food from sunlight."}}
 ]"""
-    payload = {"model": "google/gemini-2.0-flash-001", "messages": [{"role": "user", "content": prompt}], "temperature": 0.7, "max_tokens": 3000}
+    payload = {"model": "openai/gpt-4o-mini", "messages": [{"role": "user", "content": prompt}], "temperature": 0.7, "max_tokens": 3000}
     data = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(url="https://openrouter.ai/api/v1/chat/completions", data=data,
         headers={"Authorization": f"Bearer {OPENROUTER_API_KEY}", "Content-Type": "application/json",
